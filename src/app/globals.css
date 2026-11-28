@@ -168,15 +168,100 @@ a.btn-outline:hover { border-color: var(--mint); }
 }
 a.btn-primary:hover { background: var(--accent-hover); }
 
-/* Faint, static version of the portfolio's hero glow. */
-.hero-glow {
+/* ---------- Aurora (ported from thomas-mendes.com) ----------
+ * Desktop: glow + shimmering streaks behind the hero; --streaks-o and --glow-o
+ * are set on scroll by components/aurora/Aurora.tsx.
+ * Phones: the streaks and full glow are off; one still canvas of light lines
+ * (.hero-lines) sits fixed at the bottom of the screen instead.
+ */
+.aurora {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: -2;
+  height: calc(var(--aurora-y, 880px) + 240px);
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.aurora::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 240px;
+  background: linear-gradient(#02070a00, var(--bg));
+}
+.aurora-glow,
+.aurora-curtain {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  opacity: 0.32;
+}
+.aurora-glow {
+  transform-origin: 50% calc(100% - 200px);
+  filter: opacity(var(--glow-o, 0.6));
+  animation:
+    aurora-rise 2.6s cubic-bezier(0.22, 1, 0.36, 1) both,
+    aurora-breathe 9s ease-in-out 2.6s infinite;
+}
+/* Painted at a quarter of the size and scaled up: the gradients are soft, so it costs a sixteenth of the memory. */
+.aurora-glow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 25%;
+  height: 25%;
+  transform: scale(4);
+  transform-origin: 0 0;
+  will-change: transform;
   background:
-    radial-gradient(ellipse 42% 16% at 50% 100%, #fc734d66 0%, #fc734d00 100%),
-    radial-gradient(ellipse 90% 55% at 50% 100%, #0297de80 0%, #0297de00 100%);
+    radial-gradient(ellipse 58% 15% at 50% calc(100% - 50px), #fc734d 0%, #fc734dd0 30%, #fc734d00 100%),
+    radial-gradient(ellipse 105% 62% at 50% calc(100% - 50px), #0297de 0%, #0297deb0 38%, #0297de00 100%);
+}
+.aurora-curtain {
+  filter: opacity(var(--streaks-o, 0.32));
+  animation: aurora-rise 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.aurora-streaks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: aurora-shimmer 7s ease-in-out infinite;
+}
+.aurora-streaks-b { animation-duration: 11s; animation-delay: -5s; }
+.aurora-streaks-light { animation-duration: 9s; animation-delay: -3s; }
+@keyframes aurora-breathe {
+  50% { opacity: 0.82; transform: scale(1.04, 1.08); }
+}
+@keyframes aurora-shimmer {
+  50% { opacity: 0.25; }
+}
+@keyframes aurora-rise {
+  from { opacity: 0; transform: translateY(160px); }
+}
+/* Keeps hero text crisp over the light, as on the portfolio. */
+.hero-shadow { text-shadow: 0 1px 16px #02070ad9; }
+
+.hero-lines { display: none; }
+@media (max-width: 700px) {
+  .aurora-curtain { display: none; }
+  .aurora-glow::before {
+    background:
+      radial-gradient(ellipse 70% 9% at 50% 100%, #fc734d99 0%, #fc734d00 100%),
+      radial-gradient(ellipse 110% 22% at 50% 100%, #0297de66 0%, #0297de00 100%);
+  }
+  .hero-lines {
+    display: block;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    z-index: -2;
+    width: 100%;
+    pointer-events: none;
+  }
+  .has-hero-lines .aurora { display: none; }
 }
 
 /* ---------- Diagrams: one line style everywhere ---------- */
@@ -238,4 +323,7 @@ a.btn-primary:hover { background: var(--accent-hover); }
   .js .fade.is-visible { opacity: 1; transform: none; transition: none; }
   .defrag .blk,
   .js .defrag:not(.is-ordered) .blk { transform: none; transition: none; }
+  .aurora-glow,
+  .aurora-curtain,
+  .aurora-streaks { animation: none; }
 }

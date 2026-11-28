@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { BookButton } from "@/components/BookButton";
 import { FadeIn } from "@/components/FadeIn";
+import { Aurora } from "@/components/aurora/Aurora";
 import { Nav } from "@/components/Nav";
 import { Approach } from "@/components/diagrams/Approach";
 import { DefragGrid } from "@/components/diagrams/DefragGrid";
@@ -25,8 +26,10 @@ function Section({
   title: string;
   children: ReactNode;
 }) {
+  // Section 1 has no top rule, so the hero's aurora can flow into it.
+  const rule = n === 1 ? "" : "border-t border-line";
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="border-t border-line px-4 py-24 sm:px-6 sm:py-32">
+    <section id={id} aria-labelledby={`${id}-h`} className={`${rule} px-4 py-24 sm:px-6 sm:py-32`}>
       <div className="mx-auto max-w-5xl">
         <FadeIn className="mx-auto max-w-[38rem]">
           <p className="eyebrow mb-5" aria-hidden="true">
@@ -86,6 +89,7 @@ export default function Home() {
       >
         Skip to content
       </a>
+      <Aurora />
       <Nav />
 
       <main id="main">
@@ -95,8 +99,7 @@ export default function Home() {
           aria-labelledby="hero-h"
           className="relative overflow-hidden px-4 pt-20 pb-24 sm:px-6 sm:pt-28 sm:pb-32"
         >
-          <div className="hero-glow" aria-hidden="true" />
-          <div className="relative mx-auto max-w-5xl text-center">
+          <div className="hero-shadow relative mx-auto max-w-5xl text-center">
             <h1
               id="hero-h"
               className="font-heading text-[2.9rem] leading-[1.08] font-medium text-ink text-balance sm:text-[4.9rem]"
