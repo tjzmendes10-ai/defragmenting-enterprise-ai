@@ -10,18 +10,21 @@ const links = [
 
 export function Nav() {
   return (
-    <header className="sticky top-0 z-50 border-b border-line/60 bg-bg/85 backdrop-blur-md">
+    <header className="site-header sticky top-0 z-50 backdrop-blur-md">
       <nav
         aria-label="Main"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
       >
-        <a href="#top" className="font-serif text-base text-ink no-underline sm:text-lg">
-          Defragmenting<span className="hidden text-accent sm:inline"> enterprise AI</span>
+        <a
+          href="#top"
+          className="font-heading text-[17px] font-bold tracking-[-0.04em] text-ink no-underline sm:text-lg"
+        >
+          Defragmenting<span className="hidden sm:inline"> enterprise AI</span>
         </a>
-        <ul className="hidden items-center gap-6 text-sm text-muted lg:flex">
+        <ul className="hidden items-center gap-7 text-[11px] text-nav-link lg:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="no-underline transition-colors hover:text-ink">
+              <a href={l.href} className="no-underline transition-colors hover:text-mint">
                 {l.label}
               </a>
             </li>
