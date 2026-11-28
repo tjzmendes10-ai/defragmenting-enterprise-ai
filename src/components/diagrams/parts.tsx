@@ -38,8 +38,8 @@ export function Win({ x, y, w, h, label }: { x: number; y: number; w: number; h:
     <g>
       <rect className="ln bg" x={x} y={y} width={w} height={h} rx={5} />
       <line className="ln" x1={x} y1={y + 10} x2={x + w} y2={y + 10} />
-      <circle className="dot" cx={x + 6} cy={y + 5} r={1.5} />
-      <circle className="dot" cx={x + 11} cy={y + 5} r={1.5} />
+      <circle className="dot-ln" cx={x + 6} cy={y + 5} r={1.5} />
+      <circle className="dot-ln" cx={x + 11} cy={y + 5} r={1.5} />
       {label && (
         <text x={x + w / 2} y={y + 10 + (h - 10) / 2} textAnchor="middle" dominantBaseline="central" className="lbl-sm">
           {label}
@@ -93,14 +93,14 @@ export function Badge({ cx, cy, n }: { cx: number; cy: number; n: number }) {
 
 /** A small "x" marking a break. */
 export function Cross({ cx, cy, r = 4 }: { cx: number; cy: number; r?: number }) {
-  return <path className="ln" d={`M${cx - r} ${cy - r} L${cx + r} ${cy + r} M${cx + r} ${cy - r} L${cx - r} ${cy + r}`} />;
+  return <path className="ln-hl" d={`M${cx - r} ${cy - r} L${cx + r} ${cy + r} M${cx + r} ${cy - r} L${cx - r} ${cy + r}`} />;
 }
 
 export function Arrowhead({ id }: { id: string }) {
   return (
     <defs>
       <marker id={id} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--accent)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--diagram-line)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
       </marker>
     </defs>
   );

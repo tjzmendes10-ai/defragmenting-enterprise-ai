@@ -26,13 +26,14 @@ function mulberry32(seed: number) {
   };
 }
 
-type Block = { x: number; y: number; dx: number; dy: number; r: number; delay: number; kind: "file" | "free" | "empty" };
+type Block = { x: number; y: number; dx: number; dy: number; r: number; delay: number; kind: "hot" | "file" | "free" | "empty" };
 
 const blocks: Block[] = (() => {
   const rand = mulberry32(7);
   const out: Block[] = [];
   // In the ordered state, "file" blocks fill the first slots contiguously,
   // then a run of outlined "free" blocks, then faint empty slots.
+  const hot = 6; // a short coral run: the highlight, as on the portfolio
   const files = 34;
   const free = 30;
   for (let i = 0; i < COLS * ROWS; i++) {
@@ -46,7 +47,7 @@ const blocks: Block[] = (() => {
     const dx = (tc - col) * (SIZE + GAP) + (rand() - 0.5) * 18;
     const dy = (tr - row) * (SIZE + GAP) + (rand() - 0.5) * 18;
     const r = (rand() - 0.5) * 24;
-    const kind = i < files ? "file" : i < files + free ? "free" : "empty";
+    const kind = i < hot ? "hot" : i < files ? "file" : i < files + free ? "free" : "empty";
     out.push({ x, y, dx, dy, r, delay: Math.round(rand() * 900), kind });
   }
   return out;
@@ -75,7 +76,13 @@ export function DefragGrid() {
         <rect
           key={i}
           className={
-            b.kind === "file" ? "blk ln soft" : b.kind === "free" ? "blk ln" : "blk ln-muted"
+            b.kind === "hot"
+              ? "blk ln soft"
+              : b.kind === "file"
+                ? "blk ln soft-blue"
+                : b.kind === "free"
+                  ? "blk ln"
+                  : "blk ln-muted"
           }
           x={b.x}
           y={b.y}

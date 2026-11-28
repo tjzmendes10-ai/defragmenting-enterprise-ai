@@ -54,8 +54,8 @@ function Shape({ it }: { it: Item }) {
         <>
           <rect className="ln bg" x={x0} y={y0} width={w} height={h} rx={5} />
           <line className="ln" x1={x0} y1={y0 + bar} x2={x0 + w} y2={y0 + bar} />
-          <circle className="dot" cx={x0 + 7} cy={y0 + bar / 2} r={1.6} />
-          <circle className="dot" cx={x0 + 13} cy={y0 + bar / 2} r={1.6} />
+          <circle className={it.o === 1 ? "dot" : "dot-ln"} cx={x0 + 7} cy={y0 + bar / 2} r={1.6} />
+          <circle className={it.o === 1 ? "dot" : "dot-ln"} cx={x0 + 13} cy={y0 + bar / 2} r={1.6} />
           <text
             x={0}
             y={y0 + bar + (h - bar) / 2}
@@ -118,7 +118,7 @@ export function OverwhelmedDesk() {
         <circle className="ln bg" cx={244} cy={337} r={5} />
         <circle className="ln bg" cx={356} cy={337} r={5} />
         {/* small "overwhelmed" marks */}
-        <path className="ln" opacity={0.7} d="M283 310 l-4 -7 M300 306 v-8 M317 310 l4 -7" />
+        <path className="ln-hl" d="M283 310 l-4 -7 M300 306 v-8 M317 310 l4 -7" />
       </g>
 
       {/* Desk and laptop */}

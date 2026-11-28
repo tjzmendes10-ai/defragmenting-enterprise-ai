@@ -68,7 +68,7 @@ export function PilotSetup({ breaks = false }: { breaks?: boolean }) {
           {xs.map((x) => (
             <line key={`g${x}`} className="ln dash" x1={x + COL / 2} y1={214} x2={x + COL / 2} y2={250} />
           ))}
-          <line className="ln" x1={-2} y1={256} x2={422} y2={256} strokeWidth={2.5} />
+          <line className="ln-hl" x1={-2} y1={256} x2={422} y2={256} strokeWidth={2.5} />
           {xs.map((x) => (
             <line key={`b${x}`} className="ln" x1={x + COL / 2 - 8} y1={250} x2={x + COL / 2 + 8} y2={250} />
           ))}
