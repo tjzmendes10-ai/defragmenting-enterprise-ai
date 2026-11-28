@@ -1,16 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { DM_Sans, Manrope } from "next/font/google";
 import { site } from "@/site.config";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+// Same fonts as thomas-mendes.com: Manrope for headlines, DM Sans for body.
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
   display: "swap",
 });
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#13110e",
+  themeColor: "#02070a",
   colorScheme: "dark",
 };
 
@@ -52,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-AU"
-      className={`${fraunces.variable} ${inter.variable}`}
+      className={`${manrope.variable} ${dmSans.variable}`}
       suppressHydrationWarning
     >
       <head>

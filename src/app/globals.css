@@ -1,28 +1,73 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens, taken from thomas-mendes.com so the two sites read as one
+ * brand. Change a value here and it changes everywhere, diagrams included.
+ * Fonts (Manrope for headlines, DM Sans for body) are loaded in app/layout.tsx.
+ */
 :root {
   color-scheme: dark;
-  --bg: #13110e;          /* warm near-black */
-  --surface: #1b1814;
-  --ink: #ede7dc;         /* off-white */
-  --muted: #a89f92;
-  --faint: #8c8376;
-  --line: #3a342c;
-  --accent: #c9a46c;      /* the one accent: muted ochre */
-  --accent-soft: rgba(201, 164, 108, 0.14);
+
+  /* Surfaces */
+  --bg: #02070a;              /* portfolio --bg: deep blue-black */
+  --surface: #070e12;         /* portfolio --surface */
+  --header-bg: #02070af2;     /* portfolio compact header */
+
+  /* Text */
+  --ink: #ecf2f5;             /* portfolio --text */
+  --heading: #ffffff;         /* portfolio section h2 */
+  --mint: #b9deed;            /* portfolio --mint: secondary headline, hovers */
+  --muted: #b1c2ca;           /* portfolio --muted: body copy */
+  --nav-link: #c5d1d6;        /* portfolio nav links */
+  --eyebrow: #8badbc;         /* portfolio eyebrow label */
+  --faint: #8fa5b1;           /* portfolio diagram captions */
+
+  /* Lines and borders */
+  --line: rgba(171, 203, 217, 0.17);  /* portfolio --line */
+  --button-border: #455a66;           /* portfolio outlined button */
+
+  /* Brand colours */
+  --accent: #fc734d;          /* portfolio coral */
+  --accent-hover: #ff8a68;    /* portfolio coral hover */
+  --accent-soft: #fc734d1f;   /* portfolio coral ring fill */
+  --blue: #0297de;            /* portfolio secondary blue */
+  --blue-soft: #0297de12;     /* portfolio team-diagram ring fill */
+  --teal: #3fb2ee;            /* portfolio --teal */
+  --tri: linear-gradient(100deg, #b9deed 0%, #0297de 55%, #fc734d 100%);
+
+  /* Diagrams (portfolio diagram line and label colours) */
+  --diagram-line: #5fc0f5;
+  --diagram-line-opacity: 0.8;
+  --diagram-text: #dcecf5;
+  --diagram-fill: #050b10;
+
+  /* Shape and type */
+  --radius-button: 3px;
+  --radius-card: 4px;
+  --tracking-h1: -0.05em;
+  --tracking-h2: -0.045em;
+  --tracking-h3: -0.035em;
+  --tracking-eyebrow: 0.13em;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
+  --color-heading: var(--heading);
+  --color-mint: var(--mint);
   --color-muted: var(--muted);
+  --color-nav-link: var(--nav-link);
+  --color-eyebrow: var(--eyebrow);
   --color-faint: var(--faint);
   --color-line: var(--line);
+  --color-button-border: var(--button-border);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
-  --font-serif: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --color-blue: var(--blue);
+  --font-heading: var(--font-manrope), "Manrope", sans-serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", sans-serif;
 }
 
 html {
@@ -38,6 +83,10 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+h1 { letter-spacing: var(--tracking-h1); }
+h2 { letter-spacing: var(--tracking-h2); }
+h3, blockquote { letter-spacing: var(--tracking-h3); }
+
 ::selection {
   background: var(--accent);
   color: var(--bg);
@@ -51,7 +100,83 @@ a {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 2px;
+}
+
+/* ---------- Portfolio components ---------- */
+
+/* Header: compact portfolio header with its faint tri-colour underline. */
+.site-header {
+  background: var(--header-bg);
+}
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--tri);
+  opacity: 0.35;
+}
+
+/* Small uppercase label with a coral dot. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--eyebrow);
+}
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Outlined button (portfolio "Résumé" link). */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--ink);
+  border: 1px solid var(--button-border);
+  border-radius: var(--radius-button);
+  padding: 11px 16px;
+  transition: border-color 0.2s;
+}
+a.btn-outline:hover { border-color: var(--mint); }
+
+/* Filled coral button (portfolio primary button). */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--accent);
+  border-radius: var(--radius-button);
+  padding: 16px 22px;
+  transition: background-color 0.2s;
+}
+a.btn-primary:hover { background: var(--accent-hover); }
+
+/* Faint, static version of the portfolio's hero glow. */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.32;
+  background:
+    radial-gradient(ellipse 42% 16% at 50% 100%, #fc734d66 0%, #fc734d00 100%),
+    radial-gradient(ellipse 90% 55% at 50% 100%, #0297de80 0%, #0297de00 100%);
 }
 
 /* ---------- Diagrams: one line style everywhere ---------- */
@@ -61,14 +186,19 @@ a {
   height: auto;
   overflow: visible;
 }
-.dg .ln { fill: none; stroke: var(--accent); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.dg .ln { fill: none; stroke: var(--diagram-line); stroke-opacity: var(--diagram-line-opacity); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
 .dg .ln-muted { fill: none; stroke: var(--line); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.dg .ln-hl { fill: none; stroke: var(--accent); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
 .dg .dash { stroke-dasharray: 3 5; }
-.dg .bg { fill: var(--bg); }
+.dg .bg { fill: var(--diagram-fill); }
+/* Key nodes: coral outline with a soft coral fill. */
 .dg .soft { fill: var(--accent-soft); }
+.dg .ln.soft { stroke: var(--accent); stroke-opacity: 1; }
+.dg .soft-blue { fill: var(--blue-soft); }
 .dg .dot { fill: var(--accent); }
-.dg text { font-family: var(--font-sans); fill: var(--muted); }
-.dg .t-ink { fill: var(--ink); }
+.dg .dot-ln { fill: var(--diagram-line); fill-opacity: var(--diagram-line-opacity); }
+.dg text { font-family: var(--font-sans); fill: var(--faint); }
+.dg .t-ink { fill: var(--diagram-text); }
 .dg .t-acc { fill: var(--accent); }
 .dg .t-faint { fill: var(--faint); }
 .dg .lbl { font-size: 13px; }
