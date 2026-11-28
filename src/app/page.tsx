@@ -26,13 +26,13 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="border-t border-line/60 px-4 py-24 sm:px-6 sm:py-32">
+    <section id={id} aria-labelledby={`${id}-h`} className="border-t border-line px-4 py-24 sm:px-6 sm:py-32">
       <div className="mx-auto max-w-5xl">
         <FadeIn className="mx-auto max-w-[38rem]">
-          <p className="mb-4 font-serif text-sm tracking-widest text-accent" aria-hidden="true">
+          <p className="eyebrow mb-5" aria-hidden="true">
             {String(n).padStart(2, "0")}
           </p>
-          <h2 id={`${id}-h`} className="font-serif text-3xl leading-tight text-ink text-balance sm:text-[2.6rem]">
+          <h2 id={`${id}-h`} className="font-heading text-[2rem] leading-[1.1] font-medium text-heading text-balance sm:text-[2.9rem]">
             <span className="sr-only">{n}. </span>
             {title}
           </h2>
@@ -64,8 +64,8 @@ function Figure({ children, caption, className = "" }: { children: ReactNode; ca
 
 function StatCard({ figure, text, cite }: { figure: string; text: string; cite: string }) {
   return (
-    <div className="rounded-xl border border-line bg-surface p-6">
-      <p className="font-serif text-5xl leading-none text-accent">{figure}</p>
+    <div className="rounded-[var(--radius-card)] border border-line bg-surface p-6">
+      <p className="font-heading text-5xl leading-none font-medium tracking-[-0.05em] text-accent">{figure}</p>
       <p className="mt-3 leading-snug text-ink">{text}</p>
       <p className="mt-4 text-xs text-faint">
         Source:{" "}
@@ -90,12 +90,20 @@ export default function Home() {
 
       <main id="main">
         {/* Hero */}
-        <section id="top" aria-labelledby="hero-h" className="px-4 pt-20 pb-24 sm:px-6 sm:pt-28 sm:pb-32">
-          <div className="mx-auto max-w-5xl text-center">
-            <h1 id="hero-h" className="font-serif text-5xl leading-[1.05] text-ink text-balance sm:text-7xl">
+        <section
+          id="top"
+          aria-labelledby="hero-h"
+          className="relative overflow-hidden px-4 pt-20 pb-24 sm:px-6 sm:pt-28 sm:pb-32"
+        >
+          <div className="hero-glow" aria-hidden="true" />
+          <div className="relative mx-auto max-w-5xl text-center">
+            <h1
+              id="hero-h"
+              className="font-heading text-[2.9rem] leading-[1.08] font-medium text-ink text-balance sm:text-[4.9rem]"
+            >
               Defragmenting enterprise AI
             </h1>
-            <p className="mx-auto mt-6 max-w-xl text-lg text-muted sm:text-xl">
+            <p className="mx-auto mt-6 max-w-xl font-heading text-xl font-medium tracking-[-0.035em] text-mint sm:text-[1.75rem]">
               From scattered pilots to AI that works together.
             </p>
             <div className="mx-auto mt-16 max-w-3xl">
@@ -175,7 +183,7 @@ export default function Home() {
           </Figure>
           <FadeIn className="mx-auto mt-20 max-w-3xl">
             <figure className="border-l-2 border-accent pl-6 sm:pl-10">
-              <blockquote className="font-serif text-2xl leading-snug text-ink text-balance sm:text-4xl">
+              <blockquote className="font-heading text-2xl leading-snug font-medium text-ink text-balance sm:text-4xl">
                 <p>
                   &ldquo;Bolt AI onto a fragmented enterprise, and you do not modernize it. You automate the
                   dysfunction, and you scale it.&rdquo;
@@ -202,11 +210,11 @@ export default function Home() {
           </Prose>
           <FadeIn className="mx-auto mt-14 grid max-w-4xl gap-12 md:grid-cols-2 md:gap-16">
             <figure>
-              <p className="mb-6 text-center text-xs font-medium uppercase tracking-[0.18em] text-faint">Before</p>
+              <p className="mb-6 text-center"><span className="eyebrow before:bg-faint!">Before</span></p>
               <UtilityBefore />
             </figure>
             <figure>
-              <p className="mb-6 text-center text-xs font-medium uppercase tracking-[0.18em] text-accent">After</p>
+              <p className="mb-6 text-center"><span className="eyebrow">After</span></p>
               <UtilityAfter />
             </figure>
           </FadeIn>
@@ -255,7 +263,7 @@ export default function Home() {
             <Defragmented />
           </Figure>
           <FadeIn className="mx-auto mt-14 max-w-[38rem]">
-            <aside className="rounded-xl border border-accent/40 bg-accent-soft p-6 sm:p-7">
+            <aside className="rounded-[var(--radius-card)] border border-accent/50 bg-accent-soft p-6 sm:p-7">
               <p className="text-[1.05rem] leading-[1.7] text-ink">
                 <strong className="font-semibold text-accent">Secure by design.</strong> The layer runs inside your
                 own tenant, reads from systems you already approve, and never touches operational control. Your
@@ -264,7 +272,7 @@ export default function Home() {
             </aside>
           </FadeIn>
           <FadeIn className="mx-auto mt-14 max-w-4xl">
-            <h3 className="mx-auto mb-6 max-w-[38rem] font-serif text-xl text-ink">The approach:</h3>
+            <h3 className="mx-auto mb-6 max-w-[38rem] font-heading text-xl font-medium text-ink">The approach:</h3>
             <Approach />
           </FadeIn>
         </Section>
@@ -272,7 +280,7 @@ export default function Home() {
         {/* 6 */}
         <Section id="applied" n={6} title="What applied AI really means">
           <Prose>
-            <p className="font-serif text-2xl leading-snug text-ink">
+            <p className="font-heading text-2xl leading-snug font-medium tracking-[-0.035em] text-mint">
               Applied AI isn&apos;t another tool. It&apos;s making the tools you already have work together, inside
               your business, with people still in charge.
             </p>
@@ -300,9 +308,9 @@ export default function Home() {
         </Section>
 
         {/* About */}
-        <section id="about" aria-labelledby="about-h" className="border-t border-line/60 px-4 py-24 sm:px-6">
+        <section id="about" aria-labelledby="about-h" className="border-t border-line px-4 py-24 sm:px-6">
           <FadeIn className="mx-auto max-w-[38rem]">
-            <h2 id="about-h" className="font-serif text-2xl text-ink">
+            <h2 id="about-h" className="font-heading text-2xl font-medium text-heading">
               About
             </h2>
             <p className="mt-6 text-[1.075rem] leading-[1.75] text-muted">
@@ -317,10 +325,10 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-line/60 px-4 py-14 text-sm text-faint sm:px-6">
+      <footer className="border-t border-line px-4 py-14 text-sm text-faint sm:px-6">
         <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-[2fr_1fr]">
           <div>
-            <h2 className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-muted">Sources</h2>
+            <h2 className="eyebrow mb-4">Sources</h2>
             <ul className="space-y-2">
               {sources.map((s) => (
                 <li key={s.id}>

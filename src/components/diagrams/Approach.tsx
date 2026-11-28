@@ -43,10 +43,10 @@ export function Approach() {
   return (
     <ol className="grid gap-4 md:grid-cols-3 md:gap-0">
       {steps.map((s, i) => (
-        <li key={s.title} className="relative flex flex-col gap-3 rounded-xl border border-line p-5 md:mr-8 md:last:mr-0">
+        <li key={s.title} className="relative flex flex-col gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-5 md:mr-8 md:last:mr-0">
           <div className="flex items-center justify-between">
             <Glyph step={(i + 1) as 1 | 2 | 3} />
-            <span className="font-serif text-2xl text-accent" aria-hidden="true">{i + 1}</span>
+            <span className="font-heading text-2xl font-medium text-accent" aria-hidden="true">{i + 1}</span>
           </div>
           <p className="text-[0.975rem] leading-relaxed text-muted">
             <strong className="font-semibold text-ink">{s.title}</strong> {s.body}
