@@ -31,9 +31,9 @@ It walks one reader from the problem to a next step:
 
 ## Design decisions
 
-- **Dark but warm.** A near-black background with a warm tint, off-white text and one muted ochre accent. No gradients, glows or stock imagery.
-- **Type.** Fraunces for headlines, Inter for body text, both self-hosted through `next/font`. Body text sits in a reading column about 38rem wide.
-- **One diagram language.** Every visual is inline SVG drawn from the same few shapes (box, app window, data store, person) at the same 1.25px line weight in the accent colour. The shared shapes live in `src/components/diagrams/parts.tsx`. Diagram labels get larger on phones so they stay readable.
+- **One brand with [thomas-mendes.com](https://thomas-mendes.com).** The colours, fonts, buttons, nav and eyebrow labels use the portfolio's own design tokens: deep blue-black `#02070a`, off-white `#ecf2f5`, coral `#fc734d`, secondary blue `#0297de` and mint `#b9deed`, with 3px button corners. The hero has a faint, static version of the portfolio's blue glow. There is no stock imagery.
+- **Type.** Manrope (weight 500, tight tracking) for headlines and DM Sans for body text, matching the portfolio. Both are self-hosted through `next/font`. Body text sits in a reading column about 38rem wide.
+- **One diagram language.** Every visual is inline SVG drawn from the same few shapes (box, app window, data store, person) at the same 1.25px line weight. Lines use the portfolio's diagram blue, and key nodes and break points are coral. The shared shapes live in `src/components/diagrams/parts.tsx`. Diagram labels get larger on phones so they stay readable.
 - **Tool names as text only.** The Section 1 illustration names real AI tools in generic windows, with no logos.
 - **Motion kept small.** The hero blocks slide into order once, and sections fade in as they scroll into view. Both switch off under `prefers-reduced-motion`, and without JavaScript the page shows everything in its final state.
 - **Honest numbers.** The only figures are the two MIT NANDA findings, each with its source on the card. The utility timings are labelled illustrative.
@@ -47,7 +47,7 @@ All in `src/site.config.ts`:
 - `contactEmail`: currently a placeholder.
 - `portfolioUrl`: the About link and the footer.
 
-The accent colour is `--accent` in `src/app/globals.css`, and the fonts are set in `src/app/layout.tsx`.
+Every colour, radius and letter-spacing value is a token at the top of `src/app/globals.css`, and the fonts are set in `src/app/layout.tsx`.
 
 ## Run it locally
 
